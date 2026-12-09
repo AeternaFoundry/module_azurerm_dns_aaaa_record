@@ -8,5 +8,15 @@ resource "azurerm_dns_aaaa_record" "dns_aaaa_records" {
   records             = each.value.records
   tags                = each.value.tags
   target_resource_id  = each.value.target_resource_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
